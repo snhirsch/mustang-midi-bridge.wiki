@@ -89,7 +89,7 @@ $ ssh steve@192.168.245.105
 
   + While logged as your new account, download and build the MIDI bridge (there should be no errors or warnings)
 ```
-$ git clone git@github.com:snhirsch/mustang-midi-bridge.git
+$ git clone https://github.com/snhirsch/mustang-midi-bridge.git
 $ cd mustang-midi
 $ make
 ```
