@@ -82,7 +82,7 @@ $ apt-get install librtmidi-dev libusb-1.0-0-dev git g++
 ```
   + Log out as root and back in under your new account name:
 ```
-$ ssh steve@192.168.245.105
+$ ssh steven@192.168.245.105
 ```
 
 ### Build and Install MIDI Bridge
@@ -90,7 +90,7 @@ $ ssh steve@192.168.245.105
   + While logged as your new account, download and build the MIDI bridge (there should be no errors or warnings)
 ```
 $ git clone https://github.com/snhirsch/mustang-midi-bridge.git
-$ cd mustang-midi
+$ cd mustang-midi-bridge
 $ make
 ```
   + Temporarily become root again to install the device rules for the Mustang interface (use the same login password you just used to connect to the board):
