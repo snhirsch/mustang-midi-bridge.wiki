@@ -155,17 +155,43 @@ $ git clone https://github.com/snhirsch/mustang-midi-bridge.git
 $ cd mustang-midi-bridge
 $ make
 ```
-If the build succeeds, you need to customize two files for your
-environment.  In the case of compile errors double-check to be sure you have all
-the required packages installed.  You can do this by looking at the output of the
-dpkg command:
+
+If you see an error in this form you may have an older version of 
+librtmidi installed:
 ```
-    $ dpkg -l | grep libusb
-    ii  libusb-0.1-4:armhf             2:0.1.12-25                     armhf        userspace USB programming library
-    ii  libusb-1.0-0:armhf             2:1.0.19-1                      armhf        userspace USB programming library
-    ii  libusb-1.0-0-dev:armhf         2:1.0.19-1                      armhf        userspace USB programminglibrarydevelopment files
+g++ -O3 -DNDEBUG -c -o mustang_midi.o mustang_midi.cpp
+mustang_midi.cpp: In function ‘int main(int, const char**)’:
+mustang_midi.cpp:16:19: error: ‘RtMidiError’ does not name a type
+ # define RT_ERROR RtMidiError
+...
+```
+
+If you see such an error try the build again with this command:
+```
+$ make CPPFLAGS=-DRTMIDI_2_0
+
+If you still encounter errors double-check to be sure you have all the
+required packages installed.  You can do this by looking at the output
+of the dpkg command (example for libusb, but you should check for all
+of them by using only the first part of the name - e.g. just 'librtmidi' 
+rather than 'librtmidi-dev-blah'):
+
+```
+$ dpkg -l | grep libusb
+ii  libusb-0.1-4:armhf             2:0.1.12-25                     armhf        userspace USB programming library
+ii  libusb-1.0-0:armhf             2:1.0.19-1                      armhf        userspace USB programming library
+ii  libusb-1.0-0-dev:armhf         2:1.0.19-1                      armhf        userspace USB programminglibrary development files
+    ----------------
 ii  libusb-1.0-doc                 2:1.0.19-1                      all          documentation for userspace USB programming
 ```
+
+If none of the above gets you anywhere, please open an issue on the
+GitHub page.  Please provide complete details on the problem,
+preferably by pasting the failing step complete with the resulting
+error message (as I've shown above).
+
+After a successful build, you need to customize two files for your
+environment:
 
 ```
 $ sudo tail -f /var/log/syslog
