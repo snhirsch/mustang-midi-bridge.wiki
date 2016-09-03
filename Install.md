@@ -112,7 +112,7 @@ $ reboot
     "Running routinely as root will bite you in the butt sooner than
     later..").  While logged in as root per above:
 ```
-$ useradd -m -s /bin/bash -G steven
+$ useradd -m -s /bin/bash steven
 $ passwd steven
   new password: xxxxxx
   enter again: xxxxxx
