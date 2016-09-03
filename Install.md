@@ -156,13 +156,20 @@ $ cd mustang-midi-bridge
 $ make
 ```
 If the build succeeds, you need to customize two files for your
-environment. 
+environment.  In the case of compile errors double-check to be sure you have all
+the required packages installed.  You can do this by looking at the output of the
+dpkg command:
+```
+    $ dpkg -l | grep libusb
+    ii  libusb-0.1-4:armhf             2:0.1.12-25                     armhf        userspace USB programming library
+    ii  libusb-1.0-0:armhf             2:1.0.19-1                      armhf        userspace USB programming library
+    ii  libusb-1.0-0-dev:armhf         2:1.0.19-1                      armhf        userspace USB programminglibrarydevelopment files
+ii  libusb-1.0-doc                 2:1.0.19-1                      all          documentation for userspace USB programming
+```
 
-  + Temporarily monitor the system log:
 ```
 $ sudo tail -f /var/log/syslog
 ```
-
   + Plug your MIDI controller into one of the USB ports and watch the
     logs.  You should see something like this (note underlined values):
 ```
@@ -173,6 +180,7 @@ Jun 25 16:14:12 beaglebone kernel: [  597.080272] usb 1-1.2: New USB device stri
 Jun 25 16:14:12 beaglebone kernel: [  597.087828] usb 1-1.2: Product: USB MS1x1 MIDI Interface
 Jun 25 16:14:12 beaglebone kernel: [  597.093299] usb 1-1.2: Manufacturer: M-Audio
 ```
+  + Exit log monitoring with Ctrl-C. Leave the controller connected.
 
   + Edit the file ```60-midi.rules``` and set these properties based
     on the id numbers in the log entry.  Do not change anything else
@@ -184,7 +192,6 @@ ACTION=="remove", ENV{ID_VENDOR_ID}=="0763", ENV{ID_MODEL_ID}=="0160" (more...)
                                       ----                      ----
 ```
 
-  + Exit log monitoring with Ctrl-C. Leave the controller connected.
   + Find the MIDI device number (note underlined value):
 ```
 $ amidi -l
