@@ -9,19 +9,20 @@ latency issues, so the Beaglebone would be the recommended choice.
 
 # Required Skills
 
-You must be able to:
+At a minimum you must be able to:
 
   + Use an 'ssh' client to obtain a command line session on a remote
     machine
 
+  + Use a text editor to make changes to a couple of configuration files.
+
   + Make use of Google to locate solutions for generic operating
     system problems that I may not cover in this document
 
-If any of this makes you uncomfortable, please wait until a turn-key
-system becomes available.  The project is very much in a raw
-development mode and may not be suitable for complete Linux newbies.
+This project is stable and functional, but may not be suitable for the non-technical
+or complete Linux newbies.
 
-# Singleboard Setup
+# Singleboard Computer Setup
 
 ## Write System to SD Card
 
