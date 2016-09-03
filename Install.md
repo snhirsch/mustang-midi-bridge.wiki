@@ -169,6 +169,7 @@ mustang_midi.cpp:16:19: error: ‘RtMidiError’ does not name a type
 If you see such an error try the build again with this command:
 ```
 $ make CPPFLAGS=-DRTMIDI_2_0
+```
 
 If you still encounter errors double-check to be sure you have all the
 required packages installed.  You can do this by looking at the output
