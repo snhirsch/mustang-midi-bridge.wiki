@@ -192,13 +192,18 @@ preferably by pasting the failing step complete with the resulting
 error message (as I've shown above).
 
 After a successful build, you need to customize two files for your
-environment:
+environment. 
 
+  + Gather the id values for your controller by monitoring the
+    system logs.
 ```
 $ sudo tail -f /var/log/syslog
 ```
   + Plug your MIDI controller into one of the USB ports and watch the
-    logs.  You should see something like this (note underlined values):
+    output.  Note down what you see for 'idVendor' and 'idProduct' (this
+    example is for my MidiSport 1x1.  It will be different for other 
+    controllers):
+
 ```
 Jun 25 16:14:12 beaglebone kernel: [  596.979234] usb 1-1.2: new full-speed USB device number 7 using musb-hdrc
 Jun 25 16:14:12 beaglebone kernel: [  597.073151] usb 1-1.2: New USB device found, idVendor=0763, idProduct=0160
