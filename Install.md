@@ -109,10 +109,9 @@ $ reboot
 
   + Setup a non-privileged account for yourself (repeat after me:
     "Running routinely as root will bite you in the butt sooner than
-    later.."), adding your id to three important groups.  While logged
-    in as root per above:
+    later..").  While logged in as root per above:
 ```
-$ useradd -m -s /bin/bash -G audio,sudo,plugdev steven
+$ useradd -m -s /bin/bash -G steven
 $ passwd steven
   new password: xxxxxx
   enter again: xxxxxx
