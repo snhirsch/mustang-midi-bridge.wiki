@@ -67,6 +67,37 @@ default username:password is [debian:temppwd]
 Last login: Thu Jun 23 15:47:53 2016 from 192.168.245.27
 root@beaglebone:~# 
 ```
+
+Take this opportunity to fix a couple of annoyances in the BB configuration.
+
+  + Disable sshd reverse DNS to fix very slow login. Edit /etc/ssh/sshd_config
+    and add these lines at the end.
+```
+UseDNS no
+GSSAPIAuthentication no
+```
+
+  + Prevent logs from filling with error messages when running in a 
+    commandline only environment.  Edit /etc/rsyslog.d and comment out
+    these lines.
+```
+#daemon.*;mail.*;\
+#       news.err;\
+#       *.=debug;*.=info;\
+#       *.=notice;*.=warn       |/dev/xconsole
+```
+
+  + Enable power-down on button push. The BB manual claims that you can safely
+    power off by holding the on/off button on the computer.  This does seem to
+    work, but it immediately powers up after you release the button.  Answer
+    is to install acpid.  A single momentary press will shutdown the system.
+```
+$ apt-get install acpid
+```
+
+Note: There will still be a couple of LEDs on after the system shuts off, but 
+once the flashing stops it's safet to remove the power.
+
 ### RaspberryPi
 
 Go to this page and download Raspbian Jessie Lite:
