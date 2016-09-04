@@ -188,7 +188,11 @@ ii  libusb-1.0-doc                 2:1.0.19-1                      all          
 ```
 
 If none of the above gets you anywhere, please open an issue on the
-GitHub page.  Please provide complete details on the problem,
+GitHub page:
+
+https://github.com/snhirsch/mustang-midi-bridge/issues
+
+Be sure to provide complete details on the problem,
 preferably by pasting the failing step complete with the resulting
 error message (as I've shown above).
 
