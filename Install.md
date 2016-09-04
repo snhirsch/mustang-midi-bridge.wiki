@@ -96,7 +96,7 @@ $ apt-get install acpid
 ```
 
 Note: There will still be a couple of LEDs on after the system shuts off, but 
-once the flashing stops it's safet to remove the power.
+once the flashing stops it's safe to remove the power.
 
 ### RaspberryPi
 
