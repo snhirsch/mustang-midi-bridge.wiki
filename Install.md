@@ -131,6 +131,20 @@ $
                                    ---------------
 ```
 
+**IMPORTANT:** If you are using the newer "Stretch" distribution, please locate and comment out these lines in ```/lib/systemd/system/systemd-udevd.service```:
+
+```
+#KillMode=mixed
+#WatchdogSec=3min
+#TasksMax=infinity
+#MountFlags=slave
+#MemoryDenyWriteExecute=yes
+#RestrictRealtime=yes
+#RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+```
+
+A heartfelt "thanks" to Kurt Jensen for unearthing and testing this fix. 
+
   + Reboot the computer and login in again as root:
 ```
 $ reboot
